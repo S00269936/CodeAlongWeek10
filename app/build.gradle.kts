@@ -1,12 +1,13 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.ksp)
 }
 
 android {
     namespace = "com.example.codealongweek10"
     compileSdk {
-        version = release(36) {
+        version = release(37) {
             minorApiLevel = 1
         }
     }
@@ -40,6 +41,19 @@ android {
 }
 
 dependencies {
+    //add room
+    //1 main db library
+    implementation(libs.room.runtime)
+    //2. room support for kotlin
+    implementation(libs.room.ktx)
+    //3. generate room db code using ksp
+    ksp(libs.room.compiler)
+    //add lifecycle
+    //1. observe state flow in compose
+    implementation(libs.lifecycle.runtime.compose)
+    //2. use viewmodel scope in coroutines
+    implementation(libs.lifecycle.viewmodel.ktx)
+
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)
